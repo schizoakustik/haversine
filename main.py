@@ -8,8 +8,10 @@ class Point:
 
 malmö = Point(55.6, 13.0)
 göteborg = Point(57.7, 12.0)
+london = (Point(51.5, -0.1))
 
 def haversine(pos1: Point, pos2: Point) -> float:
+    R = 6367 # Mean radius of earth in km
     lat1 = pos1.lat
     lon1 = pos1.lon
     lat2 = pos2.lat
@@ -20,6 +22,6 @@ def haversine(pos1: Point, pos2: Point) -> float:
 
     a = pow(sin(dist_lat / 2), 2) + cos(radians(lat1)) * cos(radians(lat2)) * pow(sin(dist_lon / 2), 2)
     c = 2 * atan2(sqrt(a), sqrt(1 - a))
-    return 6367 * c
+    return R * c
 
-print(f'Det är {haversine(malmö, göteborg):.2f} km mellan Malmö och Göteborg.')
+print(f'Det är {haversine(malmö, london):.2f} km mellan Malmö och London.')
