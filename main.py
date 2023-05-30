@@ -1,0 +1,25 @@
+from math import pi, sqrt, sin, cos, atan2, radians
+from dataclasses import dataclass
+
+@dataclass
+class Point:
+    lat: float
+    lon: float
+
+malmö = Point(55.6, 13.0)
+göteborg = Point(57.7, 12.0)
+
+def haversine(pos1: Point, pos2: Point) -> float:
+    lat1 = pos1.lat
+    lon1 = pos1.lon
+    lat2 = pos2.lat
+    lon2 = pos2.lon
+
+    dist_lat = radians(lat2-lat1)
+    dist_lon = radians(lon2-lon1)
+
+    a = pow(sin(dist_lat / 2), 2) + cos(radians(lat1)) * cos(radians(lat2)) * pow(sin(dist_lon / 2), 2)
+    c = 2 * atan2(sqrt(a), sqrt(1 - a))
+    return 6367 * c
+
+print(f'Det är {haversine(malmö, göteborg):.2f} km mellan Malmö och Göteborg.')
