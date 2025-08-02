@@ -1,0 +1,14 @@
+[project]
+name = "haversine"
+version = "0.1.0"
+description = "Calculate distances between points on Earth."
+readme = "README.md"
+authors = [
+    { name = "Linus Rundberg Streuli", email = "linus.rundberg.streuli@gmail.com" }
+]
+requires-python = ">=3.11"
+dependencies = []
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
